@@ -19,12 +19,15 @@ round3.md - draft v4: an independent verification engine (see
             a decomposition-attribution fix.
 round4.md - code audit with mutation testing, plus forensic external
             anchoring against the OEIS record and primary sources.
-round5.md - final pre-submission panel on the completed manuscript,
+round5.md - pre-submission panel on the completed manuscript,
             including the literature gate that added the prior-work
             bounds and the width-18 certified response.
+round6.md - final three-pass review (proofs / numerics / claims),
+            each pass a fresh blind session relayed by the author.
 
 Bottom line across rounds: no mathematical result was found false; the
 substantive corrections were two proof steps (round 1), the tier
-labeling of reported digits (round 3), and description-vs-evidence gaps
-in how computations were characterized (round 4). All were repaired
+labeling of reported digits (round 3), description-vs-evidence gaps
+in how computations were characterized (round 4), and tier-boundary
+wording (rounds 5-6). All were repaired
 before submission and the repairs re-verified in later rounds.
