@@ -95,3 +95,18 @@ digits by the independently written verification engine; the
 fourteen digits of the growth constant are certified per width and
 concordant across widths but are not proved digits of lambda, for
 which the only rigorous statement is the width-18 bracket.
+
+## Post-round resolution (2026-08-09)
+
+The residual exposure on the terms is closed: the verification engine
+was run on a(35) through a(38) (twelve runs: both moduli per term,
+both parity phases for odd terms, opening with a gate that reproduced
+a(34) against the b-file). Verdict: all match, with the even terms
+checked against f(n) directly. The paper's single-engine caveat has
+been replaced by the reproduction statement; the raw run log and
+verdict file are in ../verification_engine/. The remaining stated
+exposures are unchanged: certified digits beyond about eleven rest on
+one certified codebase corroborated by the independent engine, and
+the fourteen digits of the growth constant are computed, not proved,
+with the width-18 bracket the only rigorous statement about lambda
+itself.

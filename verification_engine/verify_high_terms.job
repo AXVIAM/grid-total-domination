@@ -1,0 +1,92 @@
+# NOTE: paths generalized for the repository; veng_runs.txt is the raw
+# output of the original run (2026-08-09), verify_high_summary.txt its verdict.
+# Job: independent second-engine verification of a(35)..a(38) of A133793.
+# Runs the review-round-3 verification engine (engine.c, extracted verbatim
+# from verification_engine.tar.gz - the exact bytes validated on a(31)..a(34))
+# on the four single-engine terms, at two moduli each: 10^8 and the 63-bit
+# prime 9223372036854775783. Even n needs one phase (f = g); odd n needs both.
+# GATE: n=34 must reproduce its review-time residues against the b-file
+# before any new-term run counts for anything.
+# Engine is single-threaded BY DESIGN - it stays exactly as validated.
+# Memory: <= 2^28 slots x 2 tables ~ 17 GB at n=38, load factor ~0.47.
+# Rough wall-time guess: minutes for the gate, hours for n=37/38; likely
+# under a day total. Each run appends one line; interruption loses nothing.
+set -e
+export TMPDIR=/tmp
+cd "$WORKDIR"   # set WORKDIR to the directory holding this repo checkout
+mkdir -p veng_check
+cd veng_check
+# (engine.c is alongside this file in the repository)
+clang -O3 -o veng_cnt verification_engine/engine.c -lm
+echo "engine built $(date)"
+./veng_cnt c 6 6 0 0 100000000 18   # smoke test; expected rem=58453
+
+BIG=9223372036854775783
+run() { # n phase mod logslots
+  echo "[$(date '+%H:%M:%S')] n=$1 phase=$2 mod=$3" >&2
+  ./veng_cnt c "$1" "$1" 0 "$2" "$3" "$4" | tee -a veng_runs.txt
+}
+
+# ---- GATE: reproduce a(34) ----
+run 34 0 100000000 26
+run 34 0 $BIG 26
+python3 - <<'PY'
+import re
+from math import isqrt
+A = {int(l.split()[0]): int(l.split()[1]) for l in open('../engines/b133793_new.txt') if l.strip()}
+runs = {}
+for line in open('veng_runs.txt'):
+    m = re.match(r'COUNT m=(\d+) n=\d+ flavor=0 phase=(\d) mod=(\d+) rem=(\d+)', line)
+    if m:
+        runs[(int(m.group(1)), int(m.group(2)), int(m.group(3)))] = int(m.group(4))
+f = isqrt(A[34]); assert f * f == A[34]
+for mod in (10**8, 9223372036854775783):
+    assert runs[(34, 0, mod)] == f % mod, f"GATE FAIL at mod={mod}"
+print("GATE PASSED: a(34) reproduced at both moduli", flush=True)
+PY
+
+# ---- new terms ----
+run 35 0 100000000 26
+run 35 1 100000000 26
+run 35 0 $BIG 26
+run 35 1 $BIG 26
+run 36 0 100000000 27
+run 36 0 $BIG 27
+run 37 0 100000000 28
+run 37 1 100000000 28
+run 37 0 $BIG 28
+run 37 1 $BIG 28
+run 38 0 100000000 28
+run 38 0 $BIG 28
+
+# ---- comparator: engine residues vs the published b-file ----
+python3 - <<'PY'
+import re
+from math import isqrt
+A = {int(l.split()[0]): int(l.split()[1]) for l in open('../engines/b133793_new.txt') if l.strip()}
+runs = {}
+for line in open('veng_runs.txt'):
+    m = re.match(r'COUNT m=(\d+) n=\d+ flavor=0 phase=(\d) mod=(\d+) rem=(\d+)', line)
+    if m:
+        runs[(int(m.group(1)), int(m.group(2)), int(m.group(3)))] = int(m.group(4))
+lines = []
+ok_all = True
+for n in (35, 36, 37, 38):
+    a = A[n]
+    for mod in (10**8, 9223372036854775783):
+        if n % 2 == 0:
+            f = isqrt(a); assert f * f == a
+            ok = runs[(n, 0, mod)] == f % mod       # f itself, stronger than the product
+        else:
+            ok = (runs[(n, 0, mod)] * runs[(n, 1, mod)]) % mod == a % mod
+        ok_all &= ok
+        lines.append(f"n={n} mod={mod}: {'MATCH' if ok else '*** MISMATCH ***'}")
+verdict = ("ALL MATCH: a(35)..a(38) independently reproduced by the "
+           "second engine at two moduli each" if ok_all else
+           "*** MISMATCH - do not update the paper; investigate ***")
+lines.append("VERDICT: " + verdict)
+out = "\n".join(lines)
+print(out, flush=True)
+open("verify_high_summary.txt", "w").write(out + "\n")
+PY
+echo "job finished $(date)"
