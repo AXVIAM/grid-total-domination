@@ -1,0 +1,38 @@
+== CHECK 1: DP vs brute force (fix) ==
+ 2x2: brute=11 dp=11 match=True
+ 2x3: brute=41 dp=41 match=True
+ 3x3: brute=291 dp=291 match=True
+ 3x4: brute=2069 dp=2069 match=True
+ 4x4: brute=28661 dp=28661 match=True
+
+== CHECK 2: count-level squeeze + collar (exact integers) ==
+ m=3 n=4: fix=2069 per=2865 free=3441 fix(m+2)=401253 squeeze=True collar=True
+ m=3 n=6: fix=105913 per=160579 free=208249 fix(m+2)=300126903 squeeze=True collar=True
+ m=3 n=8: fix=5415209 per=9000177 free=12600513 fix(m+2)=224032447213 squeeze=True collar=True
+ m=4 n=4: fix=28661 per=38437 free=48129 fix(m+2)=5609569 squeeze=True collar=True
+ m=4 n=6: fix=5609569 per=8207075 free=11137473 fix(m+2)=16031828359 squeeze=True collar=True
+ m=4 n=8: fix=1095695529 per=1752055481 free=2576510081 fix(m+2)=45726317510017 squeeze=True collar=True
+ m=5 n=4: fix=401253 per=531669 free=673888 fix(m+2)=78394141 squeeze=True collar=True
+ m=5 n=6: fix=300126903 per=433200191 free=595942160 fix(m+2)=856149291505 squeeze=True collar=True
+ m=5 n=8: fix=224032447213 per=352858747505 free=526850572544 fix(m+2)=9330728065217697 squeeze=True collar=True
+ m=6 n=4: fix=5609569 per=7455797 free=9415616 fix(m+2)=1095695529 squeeze=True collar=True
+ m=6 n=6: fix=16031828359 per=23213149395 free=31816626896 fix(m+2)=45726317510017 squeeze=True collar=True
+ m=6 n=8: fix=45726317510017 per=72247931191153 free=107474418147200 fix(m+2)=1904212088591018521 squeeze=True collar=True
+
+== CHECK 3+4: eigenvalue squeeze, collar, cylinder -> Mertens ==
+ m= 3 states=17/15/9 ordered=True  c_fix=1.9265525197 c_per=1.9562622682 c_free=1.9813820167  err_per=+1.51e-03
+ m= 4 states=41/35/21 ordered=True  c_fix=1.9335328595 c_per=1.9551026996 c_free=1.9748360474  err_per=+3.52e-04
+ m= 5 states=99/83/50 ordered=True  c_fix=1.9377843791 c_per=1.9547492591 c_free=1.9708268037  err_per=-1.94e-06
+ m= 6 states=239/199/120 ordered=True  c_fix=1.9405983348 c_per=1.9547482867 c_free=1.9681324972  err_per=-2.91e-06
+ m= 7 states=577/479/289 ordered=True  c_fix=1.9426139809 c_per=1.9547506064 c_free=1.9662157746  err_per=-5.89e-07
+ m= 8 states=1393/1155/697 ordered=True  c_fix=1.9441270473 c_per=1.9547512328 c_free=1.9647790587  err_per=+3.74e-08
+ m= 9 states=3363/2787/1682 ordered=True  c_fix=1.9453046420 c_per=1.9547512147 c_free=1.9636623034  err_per=+1.93e-08
+ m=10 states=8119/6727/4060 ordered=True  c_fix=1.9462472400 c_per=1.9547511951 c_free=1.9627693691  err_per=-3.39e-10
+ collar m=3: free=7.778658 <= fix(m+2)=27.322929: True
+ collar m=4: free=15.209824 <= fix(m+2)=53.408936: True
+ collar m=5: free=29.733244 <= fix(m+2)=104.401219: True
+ collar m=6: free=58.120052 <= fix(m+2)=204.078446: True
+ collar m=7: free=113.610438 <= fix(m+2)=398.922570: True
+ collar m=8: free=222.080162 <= fix(m+2)=779.794373: True
+
+ALL CHECKS PASS: True

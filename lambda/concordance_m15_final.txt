@@ -1,0 +1,20 @@
+== five-estimator concordance ==
+ E1 terms (Richardson K=7)        1.91531667445259335079351    self-stable ~10 digits
+ E2 R1 fix  (m=15)                1.91531667370268253757111    self-stable ~8 digits
+ E3 R1 free (m=15)                1.91531667470220436502667    self-stable ~8 digits
+ E4 Q2 fix  (m=14)                1.91531667124730489086725    self-stable ~8 digits
+ E4 Q2 free (m=14)                1.9153166714137216438108     self-stable ~8 digits
+ E5 cylinder m=26 (certified)     1.91531667411851077488241    self-stable ~17 digits
+ E5 cylinder Aitken^2             1.91531667411851075905398    self-stable ~16 digits
+
+pairwise agreement with certified cylinder (digits):
+ E1 terms (Richardson K=7)        agrees with E5 to 10 digits
+ E2 R1 fix  (m=15)                agrees with E5 to 9 digits
+ E3 R1 free (m=15)                agrees with E5 to 10 digits
+ E4 Q2 fix  (m=14)                agrees with E5 to 9 digits
+ E4 Q2 free (m=14)                agrees with E5 to 9 digits
+ E5 cylinder m=26 (certified)     agrees with E5 to 30 digits
+ E5 cylinder Aitken^2             agrees with E5 to 17 digits
+
+error-model lambda (damped-cosine fit):  1.915316674118510774
+two-largest-width agreement:        1.9153166741185107

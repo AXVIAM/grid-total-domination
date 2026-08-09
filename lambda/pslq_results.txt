@@ -1,0 +1,31 @@
+== A. re-derive the low-precision spurious relation (12 digits) ==
+  degree 2: relation = None
+  degree 3: relation = [2558, -1265, 80, -61]
+    residual at 12-digit lambda: 3.24e-11
+
+== B. execute at final precision (expect collapse) ==
+  degree 3 relation at lambda17: residual = 2.46e-9
+  degree 3 relation at lambda19: residual = 2.46e-9
+
+== C. fresh sweeps at final precision (expect empty) ==
+ algebraic probes (17-digit value):
+  degree 2 (|c| <= 100000): None
+  degree 3 (|c| <= 5623): None
+  degree 4 (|c| <= 1000): None
+ log-form probes: log(lambda) vs log 2, log 3, log 5, log 7, log pi:
+  relation: None
+ sqrt-form probe: lambda vs 1, sqrt2, sqrt3, sqrt5 (independent basis;
+ golden ratio EXCLUDED: phi = (1+sqrt5)/2 is dependent on {1, sqrt5}
+ and a dependent basis hands PSLQ a trivial internal identity):
+  relation: None
+
+ cross-check sweeps at model 19 digits:
+  degree 2 (|c| <= 464158): None
+  degree 3 (|c| <= 17782): None
+  degree 4 (|c| <= 2511): None
+
+EXCLUSION STATEMENT (for the paper): with 17 two-largest-width-agreed
+digits, no integer relation exists among (1, lambda, ..., lambda^d)
+for d <= 4 with coefficients below ~10^(15/(d+1)); low-precision
+candidates are demonstrated artifacts (part B). Evidence of, not
+proof of, transcendence/wildness -- stated as such.
